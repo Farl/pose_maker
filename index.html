@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBX Viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="loader-overlay">
+        <div class="loader-spinner"></div>
+        <p id="loader-text">Loading...</p>
+    </div>
+
+    <canvas id="c"></canvas>
+
+    <div class="ui-container">
+        <!-- Top Left: Menu Button -->
+        <button id="menu-btn" class="menu-button">☰</button>
+
+        <!-- Main Menu -->
+        <div class="panel dialog" id="main-menu">
+            <div class="panel-header">
+                <span>Menu</span>
+                <button id="close-main-menu-btn" class="close-button">&times;</button>
+            </div>
+            <div class="panel-content menu-content">
+                <button id="open-load-model-dialog-btn">Load Model</button>
+                <button id="open-load-anim-dialog-btn">Load Animation</button>
+                <hr>
+                <button id="clear-scene-btn" class="danger">Clear Scene</button>
+            </div>
+        </div>
+
+        <!-- Load Model Dialog -->
+        <div class="panel dialog" id="load-model-dialog">
+             <div class="panel-header">
+                <span>Load Base Model</span>
+                <button id="close-load-model-dialog-btn" class="close-button">&times;</button>
+            </div>
+            <div class="panel-content">
+                <div class="input-group">
+                    <label>From URL</label>
+                    <div class="input-row">
+                        <input type="text" id="model-url-input" placeholder="Enter .fbx URL">
+                        <button id="load-model-url-btn">Load</button>
+                    </div>
+                </div>
+                 <div class="input-group">
+                    <label>From File</label>
+                    <input type="file" id="model-file-input" accept=".fbx">
+                </div>
+            </div>
+        </div>
+
+        <!-- Load Animation Dialog -->
+        <div class="panel dialog" id="load-anim-dialog">
+             <div class="panel-header">
+                <span>Add Animation</span>
+                <button id="close-load-anim-dialog-btn" class="close-button">&times;</button>
+            </div>
+            <div class="panel-content">
+                <div class="input-group">
+                    <label>From URL</label>
+                     <div class="input-row">
+                        <input type="text" id="anim-url-input" placeholder="Enter .fbx URL">
+                        <button id="load-anim-url-btn">Add</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>From File</label>
+                    <input type="file" id="anim-file-input" accept=".fbx">
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Right: Model List & Helpers -->
+        <div class="panel" id="model-list-panel">
+            <div class="panel-header">Scene Objects</div>
+            <div class="panel-content">
+                 <div id="model-list">
+                    <p class="empty-list-text">No models loaded.</p>
+                </div>
+                <hr>
+                <div class="toggle-group">
+                    <label for="skeleton-toggle">Show Skeleton</label>
+                    <input type="checkbox" id="skeleton-toggle" class="toggle-switch">
+                </div>
+                 <div class="toggle-group">
+                    <label for="joints-toggle">Show Joints</label>
+                    <input type="checkbox" id="joints-toggle" class="toggle-switch">
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Right: IK Panel -->
+        <div class="panel" id="ik-panel">
+            <div class="panel-header">Inverse Kinematics</div>
+            <div class="panel-content">
+                <p id="ik-instructions" class="instructions-text">Load a model with a skeleton to use IK.</p>
+                <div class="toggle-group">
+                    <label for="joints-toggle">Enable IK / Show Joints</label>
+                    <input type="checkbox" id="joints-toggle" class="toggle-switch">
+                </div>
+                <button id="add-ik-chain-btn" disabled>Add IK Chain</button>
+                <hr>
+                <div id="ik-chain-list">
+                    <p class="empty-list-text">No IK chains created.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Bottom Center: Animation Controls -->
+        <div class="panel" id="animation-controls">
+            <div class="control-bar">
+                <select id="animation-select" disabled>
+                    <option>No animations loaded</option>
+                </select>
+            </div>
+            <div class="timeline-bar">
+                <button id="play-pause-btn" disabled></button>
+                <span id="current-time">00:00</span>
+                <input type="range" id="timeline-slider" min="0" max="100" value="0" step="0.01" disabled>
+                <span id="duration-time">00:00</span>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
