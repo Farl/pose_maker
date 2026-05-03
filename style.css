@@ -124,16 +124,21 @@ div.dialog.visible {
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0s;
 }
 
-#model-list-panel {
+#right-panels {
+    position: absolute;
     top: 20px;
     right: 20px;
     width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    pointer-events: none;
 }
 
-#ik-panel {
-    top: 240px; /* Position below model list panel */
-    right: 20px;
-    width: 320px;
+#right-panels .panel {
+    position: relative;
+    width: 100%;
+    pointer-events: all;
 }
 
 #animation-controls {

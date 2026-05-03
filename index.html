@@ -82,38 +82,40 @@
             </div>
         </div>
 
-        <!-- Top Right: Model List & Helpers -->
-        <div class="panel" id="model-list-panel">
-            <div class="panel-header">Scene Objects</div>
-            <div class="panel-content">
-                 <div id="model-list">
-                    <p class="empty-list-text">No models loaded.</p>
-                </div>
-                <hr>
-                <div class="toggle-group">
-                    <label for="skeleton-toggle">Show Skeleton</label>
-                    <input type="checkbox" id="skeleton-toggle" class="toggle-switch">
-                </div>
-                 <div class="toggle-group">
-                    <label for="joints-toggle">Show Joints</label>
-                    <input type="checkbox" id="joints-toggle" class="toggle-switch">
+        <div id="right-panels">
+            <!-- Top Right: Model List & Helpers -->
+            <div class="panel" id="model-list-panel">
+                <div class="panel-header">Scene Objects</div>
+                <div class="panel-content">
+                     <div id="model-list">
+                        <p class="empty-list-text">No models loaded.</p>
+                    </div>
+                    <hr>
+                    <div class="toggle-group">
+                        <label for="skeleton-toggle">Show Skeleton</label>
+                        <input type="checkbox" id="skeleton-toggle" class="toggle-switch">
+                    </div>
+                     <div class="toggle-group">
+                        <label for="joints-toggle">Show Joints</label>
+                        <input type="checkbox" id="joints-toggle" class="toggle-switch">
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Top Right: IK Panel -->
-        <div class="panel" id="ik-panel">
-            <div class="panel-header">Inverse Kinematics</div>
-            <div class="panel-content">
-                <p id="ik-instructions" class="instructions-text">Load a model with a skeleton to use IK.</p>
-                <div class="toggle-group">
-                    <label for="joints-toggle">Enable IK / Show Joints</label>
-                    <input type="checkbox" id="joints-toggle" class="toggle-switch">
-                </div>
-                <button id="add-ik-chain-btn" disabled>Add IK Chain</button>
-                <hr>
-                <div id="ik-chain-list">
-                    <p class="empty-list-text">No IK chains created.</p>
+            <!-- Top Right: IK Panel -->
+            <div class="panel" id="ik-panel">
+                <div class="panel-header">Inverse Kinematics</div>
+                <div class="panel-content">
+                    <p id="ik-instructions" class="instructions-text">Load a model with a skeleton to use IK.</p>
+                    <div class="toggle-group">
+                        <label for="joints-toggle">Enable IK / Show Joints</label>
+                        <input type="checkbox" id="joints-toggle" class="toggle-switch">
+                    </div>
+                    <button id="add-ik-chain-btn" disabled>Add IK Chain</button>
+                    <hr>
+                    <div id="ik-chain-list">
+                        <p class="empty-list-text">No IK chains created.</p>
+                    </div>
                 </div>
             </div>
         </div>
